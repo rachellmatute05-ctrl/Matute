@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clínica Odontológica Matute</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rosa: #ff7f9a;
+    --coral: #ffb3a7;
+    --gris: #6b6b6b;
+    --claro: #fdf2f5;
+    --blanco: #ffffff;
+  }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background-color: var(--claro);
+    color: var(--gris);
+    scroll-behavior: smooth;
+  }
+
+  header {
+    text-align: center;
+    padding: 2rem 1rem;
+    background: linear-gradient(135deg, var(--rosa), var(--coral));
+    color: var(--blanco);
+  }
+
+  header img {
+    height: 100px;
+    margin-bottom: 1rem;
+    border-radius: 15px;
+  }
+
+  header h1 {
+    font-size: 3rem;
+    margin: 0.2rem 0;
+  }
+
+  header p {
+    font-size: 1.2rem;
+    margin: 0;
+  }
+
+  nav {
+    background-color: var(--blanco);
+    display: flex;
+    justify-content: center;
+    gap: 1.8rem;
+    padding: 1rem;
+    font-weight: 600;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  nav a {
+    text-decoration: none;
+    color: var(--gris);
+    transition: color 0.3s, transform 0.3s;
+  }
+
+  nav a:hover {
+    color: var(--rosa);
+    transform: scale(1.1);
+  }
+
+  section {
+    padding: 3rem 1.5rem;
+    max-width: 1000px;
+    margin: auto;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  }
+
+  section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .card {
+    background-color: var(--blanco);
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  }
+
+  h2 {
+    color: var(--rosa);
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  li {
+    margin: 0.8rem 0;
+    background-color: var(--claro);
+    padding: 1rem;
+    border-radius: 12px;
+    transition: transform 0.3s, background-color 0.3s;
+  }
+
+  li:hover {
+    transform: translateX(5px);
+    background-color: var(--coral);
+    color: var(--blanco);
+  }
+
+  .servicios li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    font-size: 1rem;
+  }
+
+  .servicios li span {
+    font-style: italic;
+    font-size: 0.9rem;
+    margin-left: 1.5rem;
+    color: #555;
+  }
+
+  .galeria {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+
+  .galeria div {
+    background-color: var(--claro);
+    height: 200px;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .galeria div:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+  }
+
+  .galeria img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .citas form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .citas input, .citas textarea, .citas button {
+    padding: 0.8rem;
+    border-radius: 12px;
+    border: none;
+    font-size: 1rem;
+  }
+
+  .citas input, .citas textarea {
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  }
+
+  .citas button {
+    background: linear-gradient(135deg, var(--rosa), var(--coral));
+    color: var(--blanco);
+    cursor: pointer;
+    font-weight: 600;
+    transition: transform 0.3s;
+  }
+
+  .citas button:hover {
+    transform: scale(1.05);
+  }
+
+  .testimonios {
+    display: flex;
+    overflow-x: auto;
+    gap: 1rem;
+    scroll-behavior: smooth;
+  }
+
+  .testimonios::-webkit-scrollbar {
+    height: 8px;
+  }
+
+  .testimonios::-webkit-scrollbar-thumb {
+    background-color: var(--rosa);
+    border-radius: 4px;
+  }
+
+  .testimonial-card {
+    min-width: 250px;
+    background-color: var(--blanco);
+    padding: 1.5rem;
+    border-radius: 20px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    flex-shrink: 0;
+    transition: transform 0.3s;
+  }
+
+  .testimonial-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .testimonial-card p {
+    font-style: italic;
+  }
+
+  footer {
+    background-color: var(--rosa);
+    color: var(--blanco);
+    text-align: center;
+    padding: 2rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  .social-links {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .social-links a {
+    color: var(--blanco);
+    font-size: 1.8rem;
+    text-decoration: none;
+    transition: transform 0.3s;
+  }
+
+  .social-links a:hover {
+    transform: scale(1.2);
+  }
+
+  .btn-whatsapp {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #25d366;
+    color: white;
+    border-radius: 50%;
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    text-decoration: none;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    transition: transform 0.3s;
+  }
+
+  .btn-whatsapp:hover {
+    transform: scale(1.1);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <img src="https://i.postimg.cc/4NcX6GYH/1760111419161.png" alt="Logo Clínica Matute">
+  <h1>Clínica Odontológica Matute</h1>
+  <p>Sonrisas que inspiran alegría 💗</p>
+</header>
+
+<section id="historia" class="card">
+  <h2>Nuestra Historia</h2>
+  <p>La <strong>Clínica Odontológica Matute</strong> nació del sueño de brindar atención cercana, divertida y única. Cada visita está diseñada para que te sientas cómodo y feliz.</p>
+  <p>Desde nuestros inicios, hemos creído que una sonrisa saludable refleja bienestar y confianza. Nuestro equipo se dedica a escuchar a cada paciente y ofrecer soluciones personalizadas.</p>
+  <p>Combinamos técnicas modernas con un trato cálido, asegurando que cada tratamiento sea cómodo y agradable para niños y adultos.</p>
+</section>
+
+<section id="servicios" class="card">
+  <h2>Servicios Odontológicos</h2>
+  <ul class="servicios">
+    <li>🦷 <strong>Limpieza dental profunda</strong><span>Eliminamos placa y sarro, dejando tus dientes sanos y brillantes.</span></li>
+    <li>😁 <strong>Blanqueamiento estético</strong><span>Recupera la blancura natural de tu sonrisa con tratamientos seguros y efectivos.</span></li>
+    <li>👩‍⚕️ <strong>Extracciones</strong><span>Realizamos extracciones simples y complejas de manera cómoda y sin dolor.</span></li>
+    <li>🪄 <strong>Restauraciones</strong><span>Reparamos dientes dañados con resina manteniendo un aspecto natural y saludable.</span></li>
+    <li>🦷 <strong>Ortodoncia</strong><span>Brackets y alineadores para corregir la posición de tus dientes con resultados efectivos.</span></li>
+    <li>🦷 <strong>Prótesis y rehabilitación</strong><span>Soluciones personalizadas para recuperar funcionalidad y estética dental.</span></li>
+    <li>🪞 <strong>Odontopediatría</strong><span>Atención especializada para niños, con un enfoque divertido y educativo.</span></li>
+  </ul>
+</section>
+
+<section id="galeria" class="card">
+  <h2>Galería</h2>
+  <div class="galeria">
+    <div><img src="https://i.imgur.com/pGxoBwd.png" alt="Galería 1"></div>
+    <div><img src="https://i.imgur.com/cjgtEEI.png" alt="Galería 2"></div>
+    <div><img src="https://i.imgur.com/RLuzvV2.jpeg" alt="Galería 3"></div>
+    <div><img src="https://i.imgur.com/GAIIZ2r.jpeg" alt="Galería 4"></div>
+  </div>
+</section>
+
+<section id="citas" class="card citas">
+  <h2>Agendar una Cita</h2>
+  <form>
+    <input type="text" placeholder="Nombre completo" required>
+    <input type="email" placeholder="Correo electrónico" required>
+    <input type="tel" placeholder="Teléfono" required>
+    <input type="date" required>
+    <textarea placeholder="Comentarios o detalles" rows="3"></textarea>
+    <button type="submit">Enviar Cita</button>
+  </form>
+</section>
+
+<section id="testimonios" class="card">
+  <h2>Testimonios Alegres</h2>
+  <div class="testimonios">
+    <div class="testimonial-card"><p>"¡Me encantó! Nunca pensé que una visita al dentista sería tan divertida."</p><strong>- Ana R.</strong></div>
+    <div class="testimonial-card"><p>"El equipo hace que cada cita sea especial y amena. Muy recomendado."</p><strong>- Luis M.</strong></div>
+    <div class="testimonial-card"><p>"Mi hijo salió sonriendo y emocionado. Trato genial."</p><strong>- Carla P.</strong></div>
+    <div class="testimonial-card"><p>"Profesionales, amables y muy pacientes. ¡Gracias por cuidar mi sonrisa!"</p><strong>- Jorge L.</strong></div>
+    <div class="testimonial-card"><p>"El lugar es hermoso y todo el personal hace que uno se sienta en confianza."</p><strong>- María T.</strong></div>
+  </div>
+</section>
+
+<section id="contacto" class="card">
+  <h2>Contáctanos</h2>
+  <p><strong>Dirección:</strong> Calle Central, León, Nicaragua</p>
+  <p><strong>Teléfono:</strong> +505 8945-3276</p>
+  <p><strong>Correo:</strong> <a href="mailto:rachell.matute15@gmail.com">rachell.matute15@gmail.com</a></p>
+  <p><strong>Horario:</strong> Lunes a Sábado de 8:00 AM a 6:00 PM</p>
+</section>
+
+<a href="https://wa.me/" class="btn-whatsapp" target="_blank">💬</a>
+
+<footer>
+  <p>&copy; 2025 Clínica Odontológica Matute | Creado con 💗 por Rachell Matute</p>
+  <div class="social-links">
+    <a href="https://www.facebook.com/share/17DJwoRKDb/?mibextid=wwXIfr" target="_blank">📘</a>
+    <a href="https://www.instagram.com/matute_25_?igsh=MXgwNXF1M3IweTVoeg%3D%3D&utm_source=qr" target="_blank">📸</a>
+    <a href="https://wa.me/" target="_blank">💬</a>
+  </div>
+</footer>
+
+<script>
+  const sections = document.querySelectorAll('section');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, {threshold:0.2});
+  sections.forEach(section => observer.observe(section));
+</script>
+
+</body>
+</html>
